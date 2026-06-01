@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Royal Cut Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* SPLASH SCREEN */
+#splash{
+position:fixed;
+inset:0;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:99999;
+animation:fadeOut 0.8s ease forwards;
+animation-delay:2s;
+}
+
+#splash h1{
+color:#D4AF37;
+font-size:42px;
+letter-spacing:4px;
+margin-bottom:10px;
+}
+
+#splash p{
+color:#999;
+}
+
+@keyframes fadeOut{
+to{
+opacity:0;
+visibility:hidden;
+pointer-events: none;
+}
+}
+
+/* HEADER */
+.header{
+padding:25px 20px;
+background:linear-gradient(to bottom,#161616,#000);
+text-align:center;
+border-bottom:1px solid rgba(212,175,55,0.2);
+}
+
+.logo{
+font-size:40px;
+font-weight:700;
+color:#D4AF37;
+letter-spacing:4px;
+}
+
+.subtitle{
+color:#aaa;
+margin-top:5px;
+}
+
+/* BANNER */
+.banner{
+height:350px;
+background:
+linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.9)),
+url('https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1200&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:flex-end;
+padding:30px;
+position:relative;
+}
+
+.banner h1{
+font-size:34px;
+line-height:1.1;
+margin-bottom:10px;
+letter-spacing: 1px;
+}
+
+.banner p{
+font-size:16px;
+color:#ddd;
+}
+
+/* BOTÕES PRINCIPAIS */
+.main-buttons{
+padding:25px 20px;
+}
+
+.btn-menu {
+width:100%;
+padding:18px;
+margin-bottom:16px;
+border:none;
+border-radius:50px;
+background:linear-gradient(to bottom,#D4AF37,#B99120);
+color:black;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:0.25s;
+box-shadow:0 10px 25px rgba(212,175,55,0.2);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+
+.btn-menu:hover{
+transform:scale(1.02);
+}
+
+/* BOTÃO VOLTAR */
+.btn-back {
+background: none;
+border: 1px solid rgba(255,255,255,0.2);
+color: #ccc;
+padding: 8px 16px;
+border-radius: 20px;
+font-size: 13px;
+cursor: pointer;
+margin-bottom: 20px;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+
+/* SEÇÕES */
+.section{
+display:none;
+padding:20px;
+animation:fade 0.4s ease forwards;
+padding-bottom:140px;
+}
+
+.section.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.06);
+padding:22px;
+border-radius:20px;
+margin-bottom:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card h3{
+margin-bottom:8px;
+color: #fff;
+font-weight: 600;
+}
+
+.gold{
+color:#D4AF37;
+font-weight:600;
+}
+
+/* GALERIA */
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:10px;
+}
+
+.gallery img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:14px;
+border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* BARRA DE NAVEGAÇÃO INFERIOR */
+.nav{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:480px;
+background:rgba(15,15,15,0.92);
+backdrop-filter:blur(20px);
+border: 1px solid rgba(255,255,255,0.08);
+padding:8px 5px;
+border-radius:30px;
+display:flex;
+justify-content:space-around;
+z-index:999;
+box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+.nav-btn{
+background:none;
+border: none;
+box-shadow:none;
+color:#888;
+padding:8px 5px;
+font-size:11px;
+font-weight: 500;
+margin:0;
+width: auto;
+border-radius: 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+flex: 1;
+transition: all 0.3s ease;
+}
+
+.nav-btn span {
+font-size: 18px;
+}
+
+.nav-btn.active{
+background:rgba(212,175,55,0.12);
+color:#D4AF37;
+font-weight: 600;
+}
+
+/* TITULOS */
+.section-title{
+font-size:28px;
+margin-bottom:20px;
+text-align:center;
+color: #fff;
+font-weight: 600;
+}
+
+/* PREÇOS */
+.price{
+float:right;
+color:#D4AF37;
+font-weight:700;
+}
+
+/* VIP */
+.vip-box{
+text-align:center;
+padding:30px 20px;
+}
+
+.vip-price{
+font-size:42px;
+color:#D4AF37;
+font-weight: 700;
+margin-bottom:10px;
+}
+
+.vip-box p {
+line-height: 1.8;
+text-align: left;
+max-width: 220px;
+margin: 0 auto;
+}
+
+/* RODAPÉ */
+.footer-space{
+height:120px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+<h1>ROYAL CUT</h1>
+<p>Barbearia Premium</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="header">
+<div class="logo">ROYAL CUT</div>
+<div class="subtitle">Barbearia Premium</div>
+</div>
+
+<div class="banner">
+<div>
+<h1>SEU VISUAL<br>SUA IDENTIDADE</h1>
+<p>Mais que um corte, uma experiência de luxo</p>
+</div>
+</div>
+
+<div class="main-buttons">
+<button class="btn-menu" onclick="showScreen('agendar')"><span>📅</span> AGENDAR HORÁRIO</button>
+<button class="btn-menu" onclick="showScreen('barbeiros')"><span>👨‍🦰</span> NOSSOS BARBEIROS</button>
+<button class="btn-menu" onclick="showScreen('servicos')"><span>✂️</span> SERVIÇOS PREMIUM</button>
+<button class="btn-menu" onclick="showScreen('vip')"><span>👑</span> GOLD PASS VIP</button>
+<button class="btn-menu" onclick="showScreen('galeria')"><span>🔥</span> GALERIA DE CORTES</button>
+</div>
+</div>
+
+<!-- AGENDAR -->
+<div id="agendar" class="section">
+<button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+<h2 class="section-title">Agendar Horário</h2>
+<div class="card">
+<h3>Próximo horário disponível</h3>
+<p style="margin-top: 5px;">
+Hoje • 15:30<br>
+<span class="gold">João Victor • Master Barber</span>
+</p>
+</div>
+<div class="card">
+<h3>Endereço</h3>
+<p style="margin-top: 5px;">
+Av. Principal, 1234<br>
+Centro • Patrocínio MG
+</p>
+</div>
+<button class="btn-menu" onclick="agendarWhats()" style="margin-top: 20px;">CONFIRMAR NO WHATSAPP</button>
+</div>
+
+<!-- BARBEIROS -->
+<div id="barbeiros" class="section">
+<button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+<h2 class="section-title">Nossos Mestres</h2>
+<div class="card">
+<h3>João Victor</h3>
+<p style="color: #aaa; margin-bottom: 8px;">Master Barber</p>
+<p>Especialista em degradê e cortes modernos</p><br>
+<span class="gold">★ 4.9 • 128 avaliações</span>
+</div>
+<div class="card">
+<h3>Lucas Mendes</h3>
+<p style="color: #aaa; margin-bottom: 8px;">Barba Specialist</p>
+<p>Especialista em barba premium</p><br>
+<span class="gold">★ 4.8</span>
+</div>
+<div class="card">
+<h3>Bruno Silva</h3>
+<p style="color: #aaa; margin-bottom: 8px;">Visagista</p>
+<p>Cortes clássicos personalizados</p><br>
+<span class="gold">★ 4.7</span>
+</div>
+</div>
+
+<!-- SERVIÇOS -->
+<div id="servicos" class="section">
+<button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+<h2 class="section-title">Serviços Premium</h2>
+<div class="card">Corte Masculino Signature <span class="price">R$55</span></div>
+<div class="card">Barba Completa Hot Towel <span class="price">R$45</span></div>
+<div class="card">Corte + Barba Premium <span class="price">R$90</span></div>
+<div class="card">Royal Experience <span class="price">R$150</span></div>
+</div>
+
+<!-- VIP -->
+<div id="vip" class="section">
+<button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+<h2 class="section-title">Gold Pass VIP</h2>
+<div class="card vip-box">
+<div class="vip-price">R$229</div>
+<p style="text-align: center; color: #aaa; margin-bottom: 20px;">por mês</p>
+<p>
+✔ Cortes ilimitados<br>
+✔ Barba grátis semanal<br>
+✔ Prioridade total<br>
+✔ Produtos exclusivos
+</p>
+</div>
+<button class="btn-menu" onclick="alert('Plano VIP ativado! (Demo)')">ASSINAR AGORA</button>
+</div>
+
+<!-- GALERIA -->
+<div id="galeria" class="section">
+<button class="btn-back" onclick="showScreen('home')">← Voltar</button>
+<h2 class="section-title">Galeria de Cortes</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=800&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=800&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=800&auto=format&fit=crop">
+</div>
+</div>
+
+<!-- NAV INFERIOR COMPLETA -->
+<div class="nav">
+<button onclick="showScreen('home')" class="nav-btn active" id="nav-home"><span>🏠</span>Início</button>
+<button onclick="showScreen('agendar')" class="nav-btn" id="nav-agendar"><span>📅</span>Agendar</button>
+<button onclick="showScreen('barbeiros')" class="nav-btn" id="nav-barbeiros"><span>👨</span>Barbeiros</button>
+<button onclick="showScreen('servicos')" class="nav-btn" id="nav-servicos"><span>✂️</span>Serviços</button>
+<button onclick="showScreen('vip')" class="nav-btn" id="nav-vip"><span>👑</span>VIP</button>
+<button onclick="showScreen('galeria')" class="nav-btn" id="nav-galeria"><span>🔥</span>Galeria</button>
+</div>
+
+<div class="footer-space"></div>
+
+<script>
+function showScreen(id){
+// Esconde todas as seções
+document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+// Mostra a seção desejada
+document.getElementById(id).classList.add('active');
+
+// Remove classe active de todos os botões do menu inferior
+document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+// Adiciona classe active no botão correto do menu inferior de forma dinâmica
+const activeNavBtn = document.getElementById(`nav-${id}`);
+if(activeNavBtn) {
+activeNavBtn.classList.add('active');
+}
+
+// Rola a página para o topo ao trocar de tela
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function agendarWhats(){
+window.open("https://wa.me/5534999999999?text=Olá! Quero agendar um horário na Royal Cut.", "_blank");
+}
+</script>
+
+</body>
+</html>
